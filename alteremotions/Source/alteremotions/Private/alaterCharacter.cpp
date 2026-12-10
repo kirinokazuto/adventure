@@ -86,6 +86,7 @@ void AalaterCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
         EnhancedInputComponent->BindAction(SelectAttackAction,ETriggerEvent::Started,this,&AalaterCharacter::SelectAttack);
         EnhancedInputComponent->BindAction(AttackAction,ETriggerEvent::Started,this,&AalaterCharacter::Attack);
 
+        EnhancedInputComponent->BindAction(SpeedAction,ETriggerEvent::Started,this,&AalaterCharacter::SpeedUp);
         // Moving
         EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AalaterCharacter::Move);
 
@@ -163,6 +164,22 @@ void AalaterCharacter::Attack()
         }
     }
 }
+
+void AalaterCharacter::SpeedUp()
+{
+    if (bHasSpeedTakara)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = 1200.f;
+
+        GEngine->AddOnScreenDebugMessage(
+            -1,
+            3.f,
+            FColor::Blue,
+            TEXT("Speed Up!")
+        );
+    }
+}
+
 
 //void AalaterCharacter::Attack()
 //{

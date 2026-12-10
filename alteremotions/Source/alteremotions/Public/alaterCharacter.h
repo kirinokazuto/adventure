@@ -55,6 +55,9 @@ class ALTEREMOTIONS_API AalaterCharacter : public ACharacter
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input, meta = (AllowPrivateAccess = "true"))
     UInputAction* SelectAttackAction;
 
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input, meta = (AllowPrivateAccess = "true"))
+    UInputAction* SpeedAction;
+
 public:
     AalaterCharacter();
 
@@ -70,6 +73,9 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PowerUp")
     bool bAttackSelected = false;
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PowerUp")
+    bool bHasSpeedTakara = false;
+
     UFUNCTION()
     void PowerJump();
 
@@ -78,6 +84,9 @@ public:
 
     UFUNCTION()
     void Attack();
+
+    UFUNCTION()
+    void SpeedUp();
 
 protected:
 
