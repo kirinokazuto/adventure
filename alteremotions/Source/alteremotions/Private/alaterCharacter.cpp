@@ -12,6 +12,9 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
+#include "WarpPoint.h"
+#include "EngineUtils.h"
+#include "Components/SphereComponent.h"
 
 DEFINE_LOG_CATEGORY(LogTemplateCharacter);
 
@@ -180,25 +183,6 @@ void AalaterCharacter::SpeedUp()
     }
 }
 
-
-//void AalaterCharacter::Attack()
-//{
-//    if (bHasAttackTakara && bAttackSelected)
-//    {
-//        GEngine->AddOnScreenDebugMessage(
-//            -1,
-//            2.f,
-//            FColor::Red,
-//            TEXT("Attack Enabled!")
-//        );
-//
-//        if (AttackMontage)
-//        {
-//            PlayAnimMontage(AttackMontage);
-//        }
-//    }
-//}
-
 void AalaterCharacter::Move(const FInputActionValue& Value)
 {
     // input is a Vector2D
@@ -219,5 +203,21 @@ void AalaterCharacter::Move(const FInputActionValue& Value)
         // add movement 
         AddMovementInput(ForwardDirection, MovementVector.Y);
         AddMovementInput(RightDirection, MovementVector.X);
+    }
+}
+
+void AalaterCharacter::TryWarp()
+{
+    // マップ内のワープ地点を探す
+    for (TActorIterator<AWarpPoint> It(GetWorld()); It; ++It)
+    {
+        AWarpPoint* Warp = *It;
+
+        // プレイヤーが範囲内にいる場合
+        if (Warp->WarpRange->IsOverlappingActor(this))
+        {
+            Warp->WarpPlayer(this);
+            break;
+        }
     }
 }

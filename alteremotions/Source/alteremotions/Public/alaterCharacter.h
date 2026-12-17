@@ -88,6 +88,10 @@ public:
     UFUNCTION()
     void SpeedUp();
 
+    // Tキーでワープする関数
+    UFUNCTION()
+    void TryWarp();
+
 protected:
 
     virtual void BeginPlay() override;
