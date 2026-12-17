@@ -13,11 +13,11 @@ ATakaraActoro3::ATakaraActoro3()
 // Called when the game starts or when spawned
 void ATakaraActoro3::BeginPlay()
 {
-	Super::BeginPlay();
+	//Super::BeginPlay();
 }
 
 // Called every frame
 void ATakaraActoro3::Tick(float DeltaTime)
 {
-	Super::Tick(DeltaTime);
+	//Super::Tick(DeltaTime);
 }
