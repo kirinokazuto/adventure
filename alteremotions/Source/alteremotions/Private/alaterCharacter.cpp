@@ -89,6 +89,8 @@ void AalaterCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
         EnhancedInputComponent->BindAction(SelectAttackAction,ETriggerEvent::Started,this,&AalaterCharacter::SelectAttack);
         EnhancedInputComponent->BindAction(AttackAction,ETriggerEvent::Started,this,&AalaterCharacter::Attack);
 
+        EnhancedInputComponent->BindAction(WarpAction,ETriggerEvent::Started,this,&AalaterCharacter::TryWarp);
+
         EnhancedInputComponent->BindAction(SpeedAction,ETriggerEvent::Started,this,&AalaterCharacter::SpeedUp);
         // Moving
         EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AalaterCharacter::Move);

@@ -64,6 +64,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Attack")
     UAnimMontage* AttackMontage;
 
+    // ÉèÅ[Évì¸óÕ
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+    UInputAction* WarpAction;
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PowerUp")
     bool bHasTakara = false;
 
