@@ -12,6 +12,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class UInputMappingContext;
 class UInputAction;
+class UTreasureManager;
 struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
@@ -67,6 +68,10 @@ public:
     // ƒ[ƒv“ü—Í
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
     UInputAction* WarpAction;
+
+    // ‚¨•ó”\—ÍŠÇ—
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Treasure")
+    UTreasureManager* TreasureManager;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "PowerUp")
     bool bHasTakara = false;

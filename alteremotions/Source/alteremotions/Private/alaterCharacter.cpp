@@ -15,11 +15,15 @@
 #include "WarpPoint.h"
 #include "EngineUtils.h"
 #include "Components/SphereComponent.h"
+#include "TreasureManager.h"
 
 DEFINE_LOG_CATEGORY(LogTemplateCharacter);
 
 AalaterCharacter::AalaterCharacter()
 {
+    // お宝能力管理コンポーネントを作成
+    TreasureManager = CreateDefaultSubobject<UTreasureManager>(TEXT("TreasureManager"));
+
     // Set size for collision capsule
     GetCapsuleComponent()->InitCapsuleSize(42.f, 96.0f);
 
@@ -119,15 +123,21 @@ void AalaterCharacter::Look(const FInputActionValue& Value)
 
 void AalaterCharacter::PowerJump()
 {
-    if (bHasTakara)
+    /*if (bHasTakara)
     {
         GetCharacterMovement()->JumpZVelocity = 1000.0f;
+    }*/
+
+    // お宝1の能力を選択
+    if (TreasureManager)
+    {
+        TreasureManager->ChangePower(1);
     }
 }
 
 void AalaterCharacter::SelectAttack()
 {
-    if (bHasAttackTakara)
+    /*if (bHasAttackTakara)
     {
         bAttackSelected = true;
 
@@ -137,12 +147,18 @@ void AalaterCharacter::SelectAttack()
             FColor::Red,
             TEXT("Attack Selected!")
         );
+    }*/
+
+    // お宝2の能力を選択
+    if (TreasureManager)
+    {
+        TreasureManager->ChangePower(2);
     }
 }
 
 void AalaterCharacter::Attack()
 {
-    if (bHasAttackTakara && bAttackSelected)
+    if (bHasAttackTakara && bAttackSelected && TreasureManager && TreasureManager->GetCurrentPower() == 2)
     {
         if (AttackMontage)
         {
@@ -172,7 +188,7 @@ void AalaterCharacter::Attack()
 
 void AalaterCharacter::SpeedUp()
 {
-    if (bHasSpeedTakara)
+    /*if (bHasSpeedTakara)
     {
         GetCharacterMovement()->MaxWalkSpeed = 1200.f;
 
@@ -182,6 +198,12 @@ void AalaterCharacter::SpeedUp()
             FColor::Blue,
             TEXT("Speed Up!")
         );
+    }*/
+
+    // お宝3の能力を選択
+    if (TreasureManager)
+    {
+        TreasureManager->ChangePower(3);
     }
 }
 
